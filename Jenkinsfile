@@ -45,4 +45,4 @@ pipeline {
        success {
         archiveArtifacts artifacts: 'app/dist/**', allowEmptyArchive: true
       }
-        }    
+    }    
