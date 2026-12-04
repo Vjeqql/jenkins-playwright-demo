@@ -46,3 +46,4 @@ pipeline {
         archiveArtifacts artifacts: 'app/dist/**', allowEmptyArchive: true
       }
     }    
+}
