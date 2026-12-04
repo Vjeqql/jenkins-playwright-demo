@@ -23,7 +23,14 @@ pipeline {
                 sh 'npx playwright install chromium'
             }
         }
-
+        stage('Build app') {
+           steps {
+              dir('app') {
+                 sh 'npm ci'
+                 sh 'npm run build'
+              }
+           }
+        }
         stage('Run tests') {
             steps {
                 sh 'PLAYWRIGHT_HTML_OPEN=never npx playwright test --project=chromium'
@@ -35,5 +42,7 @@ pipeline {
         always {
             archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
         }
-    }
-}
+       success {
+        archiveArtifacts artifacts: 'app/dist/**', allowEmptyArchive: true
+      }
+        }    
